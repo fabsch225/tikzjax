@@ -82,14 +82,19 @@ const processTeX = async (input, dataset) => {
 
     const wasm = await WebAssembly.instantiate(code, { library, env: { memory } });
 
-    // Execute the tex web assembly.
-    await library.executeAsync(wasm.instance.exports);
+    let dvi;
+    try {
+        // Execute the tex web assembly.
+        await library.executeAsync(wasm.instance.exports);
 
-    // Extract the generated dvi file.
-    const dvi = library.readFileSync('input.dvi').buffer;
-
-    // Clean up the library for the next run.
-    library.deleteEverything();
+        // Extract the generated dvi file.
+        dvi = library.readFileSync('input.dvi').buffer;
+    } catch {
+        throw new Error('TeX compilation failed (no output was produced). Enable showConsole to see the TeX log.');
+    } finally {
+        // Clean up the library for the next run.
+        library.deleteEverything();
+    }
 
     // Use dvi2html to convert the dvi to svg.
     let html = '';

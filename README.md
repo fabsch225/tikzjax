@@ -130,10 +130,38 @@ Transcript written on input.log.
 output to the console. This is useful when testing your TikZ code to ensure that it compiles successfully, but should be
 left disabled for production.
 
+## Dark Mode
+
+By default, TikZJax makes diagrams follow the page's colors, the same way the Obsidian plugin does:
+
+- black (lines, arrows, text, and anything without an explicit color) becomes `var(--tikzjax-foreground, currentColor)`,
+  so it uses the surrounding text color;
+- white (e.g. `fill=white` label backgrounds) becomes `var(--tikzjax-background, Canvas)`.
+
+Other colors (`red`, `blue!60`, ...) are kept. Since only CSS variables are used, switching themes takes effect
+immediately and does not require re-running TeX. The cache always stores the original SVG.
+
+Set the colors per theme with the two CSS variables:
+
+```css
+body.dark {
+    color: #dcddde;
+    background: #1e1e1e;
+    --tikzjax-background: #1e1e1e; /* so white label backgrounds match the page */
+}
+```
+
+To keep the original black and white colors for one image, add `data-theme-colors="false"` to its `<script>` tag. To turn
+the feature off for the whole page, use `<script src=".../tikzjax.js" data-theme-colors="false"></script>`, set
+`window.TikzJaxConfig = { themeColors: false }` before loading the script, or call
+`TikzJax.configure({ themeColors: false })`.
+
 ## CSS Classes
 
 For your convenience, some css classes are provided that will apply common styles to the svg image. To use these classes
 place the "text/tikz" script tags inside an html element with one of the following classes.
+
+Generated images carry the class `tikzjax-theme-colors` unless dark mode colors are turned off for them.
 
 If you add the css class `tikzjax-container` to the containing element, then `overflow:visible` will be added to the
 style of the generated `<svg>` image.
@@ -153,6 +181,50 @@ document.addEventListener('tikzjax-load-finished', function(e) {
     var svg = e.srcElement;
     ...
 });
+```
+
+## JavaScript API
+
+Loading `tikzjax.js` sets `window.TikzJax`:
+
+```javascript
+await TikzJax.ready; // the TeX engine has loaded
+
+const svg = await TikzJax.render(String.raw`\begin{tikzcd} A \arrow[r] & B \end{tikzcd}`, {
+    texPackages: ['tikz-cd'], // or { "tikz-cd": "" }
+    tikzLibraries: ['arrows.meta'],
+    addToPreamble: '',
+    ariaLabel: 'A maps to B',
+    themeColors: true,
+    disableCache: false,
+    showConsole: false,
+    legacy: false // true: the source is a whole LaTeX document
+});
+element.innerHTML = svg;
+
+await TikzJax.clearCache(); // remove all cached images
+```
+
+TeX runs one at a time, so concurrent `render` calls are queued.
+
+## npm
+
+TikZJax is published to GitHub Packages as `@fabsch225/tikzjax`. For React, use
+[`@fabsch225/tikzjax-react`](https://github.com/fabsch225/tikzjax-dev/tree/main/tikzjax-react). Add this to the `.npmrc`
+of your project (GitHub Packages needs a token with `read:packages`, even for public packages):
+
+```ini
+@fabsch225:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+```sh
+npm install @fabsch225/tikzjax
+```
+
+```javascript
+import '@fabsch225/tikzjax/fonts.css';
+import '@fabsch225/tikzjax'; // processes <script type="text/tikz"> tags and sets window.TikzJax
 ```
 
 ## Building

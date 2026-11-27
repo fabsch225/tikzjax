@@ -1,7 +1,31 @@
 {
-	"name": "tikzjax",
-	"version": "1.0.0",
-	"description": "",
+	"name": "@fabsch225/tikzjax",
+	"version": "1.1.0",
+	"description": "TikZ in the browser: compiles <script type=\"text/tikz\"> tags (or source passed to TikzJax.render) to SVG with a WebAssembly TeX, with dark mode support",
+	"main": "dist/tikzjax.js",
+	"types": "tikzjax.d.ts",
+	"exports": {
+		".": {
+			"types": "./tikzjax.d.ts",
+			"default": "./dist/tikzjax.js"
+		},
+		"./fonts.css": "./dist/fonts.css",
+		"./package.json": "./package.json"
+	},
+	"sideEffects": true,
+	"files": [
+		"dist/tikzjax.js",
+		"dist/fonts.css",
+		"tikzjax.d.ts",
+		"README.md"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fabsch225/tikzjax.git"
+	},
+	"publishConfig": {
+		"registry": "https://npm.pkg.github.com"
+	},
 	"scripts": {
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
@@ -10,44 +34,44 @@
 		"gen-tex-files": "node genTexFiles.js",
 		"encode-tex-files": "node encodeTexFiles.js",
 		"encode-fonts": "node encodeFonts.js",
-		"build": "webpack --mode production --config-name run-tex --config-name tikzjax",
+		"build": "npm run encode-fonts && webpack --mode production --config-name run-tex --config-name tikzjax",
 		"build:dev": "webpack --config-name dev --mode development",
 		"dev": "webpack serve --config-name dev",
 		"serve": "webpack serve --config-name demo",
-		"postbuild": "node cleanup.js"
+		"postbuild": "node cleanup.js",
+		"prepublishOnly": "npm run build"
 	},
 	"author": "Jim Fowler",
 	"contributors": [
-		"Glenn Rice"
+		"Glenn Rice",
+		"Fabian Schuller"
 	],
 	"license": "GPL-3.0+",
-	"dependencies": {
-		"@fabsch225/dvi2html": "github:fabsch225/dvi2html",
-		"buffer": "^6.0.3",
-		"fetch-readablestream": "^0.2.0",
-		"idb": "^8.0.3",
-		"md5": "^2.3.0",
-		"pako": "^2.0.2",
-		"process": "^0.11.10",
-		"stream-browserify": "^3.0.0",
-		"threads": "^1.6.3"
-	},
 	"devDependencies": {
 		"@awmottaz/prettier-plugin-void-html": "^1.6.1",
+		"@fabsch225/dvi2html": "github:fabsch225/dvi2html",
 		"@stylistic/eslint-plugin": "^2.12.1",
+		"buffer": "^6.0.3",
 		"copy-webpack-plugin": "^7.0.0",
 		"css-loader": "^5.0.1",
 		"decompress": "^4.2.1",
 		"eslint": "^9.17.0",
 		"eslint-config-prettier": "^9.1.0",
 		"eslint-webpack-plugin": "^4.2.0",
+		"fetch-readablestream": "^0.2.0",
 		"fonteditor-core": "^2.4.1",
 		"gulp": "^4.0.2",
 		"gulp-decompress": "^3.0.0",
 		"gulp-download2": "^1.0.2",
 		"gulp-filter": "^6.0.0",
+		"idb": "^8.0.3",
+		"md5": "^2.3.0",
+		"pako": "^2.0.2",
 		"prettier": "^3.4.2",
+		"process": "^0.11.10",
+		"stream-browserify": "^3.0.0",
 		"style-loader": "^4.0.0",
+		"threads": "^1.6.3",
 		"webpack": "^5.97.1",
 		"webpack-cli": "^5.1.4",
 		"webpack-dev-server": "^5.2.0"

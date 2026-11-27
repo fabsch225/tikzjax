@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikZJax Dark Mode</title>
+    <link rel="icon" href="data:,">
+    <link href="fonts.css" rel="stylesheet">
+    <script src="tikzjax.js" defer></script>
+    <style>
+        :root { color-scheme: light dark; }
+        body { font-family: system-ui, sans-serif; margin: 2rem; background: #fff; color: #1a1a1a; --tikzjax-background: #fff; }
+        body.dark { background: #1e1e1e; color: #dcddde; --tikzjax-background: #1e1e1e; }
+        .example { margin: 1.5rem 0; }
+    </style>
+</head>
+<body>
+<button onclick="document.body.classList.toggle('dark')">Toggle dark mode</button>
+
+<div class="example">
+<h2>tikz-cd</h2>
+<script type="text/tikz" data-tex-packages='{"amssymb":"","tikz-cd":""}'>
+\begin{tikzcd}
+G \arrow[r,"\varphi"] \arrow[d,"\pi"'] & G^\prime \\
+G / H \arrow[ur,"\exists ! \tilde \varphi"', description]
+\end{tikzcd}
+</script>
+</div>
+
+<div class="example">
+<h2>Plot with colors and a white label background</h2>
+<script type="text/tikz">
+  \begin{tikzpicture}[domain=0:4]
+    \draw[very thin,color=gray] (-0.1,-1.1) grid (3.9,3.9);
+    \draw[->] (-0.2,0) -- (4.2,0) node[right] {$x$};
+    \draw[->] (0,-1.2) -- (0,4.2) node[above] {$f(x)$};
+    \draw[color=red]    plot (\x,\x)             node[right] {$f(x) =x$};
+    \draw[color=blue]   plot (\x,{sin(\x r)})    node[right] {$f(x) = \sin x$};
+    \node[draw, fill=white] at (2,2) {box};
+    \fill[black] (3,3) circle (2pt);
+  \end{tikzpicture}
+</script>
+</div>
+
+<div class="example">
+<h2>Opted out (data-theme-colors="false")</h2>
+<script type="text/tikz" data-theme-colors="false">
+  \begin{tikzpicture}
+    \draw[->] (0,0) -- (2,0) node[right] {$x$};
+  \end{tikzpicture}
+</script>
+</div>
+</body>
+</html>
