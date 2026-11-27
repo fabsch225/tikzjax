@@ -209,14 +209,8 @@ TeX runs one at a time, so concurrent `render` calls are queued.
 
 ## npm
 
-TikZJax is published to GitHub Packages as `@fabsch225/tikzjax`. For React, use
-[`@fabsch225/tikzjax-react`](https://github.com/fabsch225/tikzjax-dev/tree/main/tikzjax-react). Add this to the `.npmrc`
-of your project (GitHub Packages needs a token with `read:packages`, even for public packages):
-
-```ini
-@fabsch225:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
+TikZJax is published to npm as `@fabsch225/tikzjax`. For React, use
+[`@fabsch225/tikzjax-react`](https://www.npmjs.com/package/@fabsch225/tikzjax-react).
 
 ```sh
 npm install @fabsch225/tikzjax

@@ -24,7 +24,7 @@
 		"url": "git+https://github.com/fabsch225/tikzjax.git"
 	},
 	"publishConfig": {
-		"registry": "https://npm.pkg.github.com"
+		"access": "public"
 	},
 	"scripts": {
 		"format": "prettier --write .",
